@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareBot – Emotional Support Assistant</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+    <!-- HEADER WITH GRADIENT + HEART THEME SWITCHER -->
+    <header>
+        <div id="logo">💙 CareBot</div>
+
+        <div id="themeSwitcher">
+            <!-- 💜 = Dark lavender | 🤍 = Light lavender -->
+            <span id="darkThemeBtn" class="theme-btn theme-active" title="Dark Lavender Theme">💜</span>
+            <span id="lightThemeBtn" class="theme-btn" title="Light Lavender Theme">🤍</span>
+        </div>
+    </header>
+
+    <!-- MAIN CHAT AREA -->
+    <main id="chatContainer">
+        <div id="messages"></div>
+
+        <!-- Crisis Box lives inside chat, toggled by JS -->
+        <div id="hotlineBox">
+            <h3>⚠ Crisis Detected — Please Reach Out Immediately</h3>
+            <p><strong>US 🇺🇸 USA:</strong> Suicide &amp; Crisis Lifeline — <strong>988 (Call/Text/Chat)</strong></p>
+            <p><strong>GB 🇬🇧 UK:</strong> Samaritans — 116 123</p>
+            <p><strong>CA 🇨🇦 Canada:</strong> 1-833-456-4566</p>
+            <p><strong>IN 🇮🇳 India:</strong> Aasra — 9820466726</p>
+            <p>🌍 More hotlines:
+                <a href="https://www.iasp.info/crisis-centres-helplines/" target="_blank">International Directory</a>
+            </p>
+        </div>
+
+        <!-- Breathing box, also inside chat -->
+        <div id="breathingBox">
+            <h3>🫁 Guided Breathing</h3>
+            <p id="breathingText">Inhale… Hold… Exhale…</p>
+        </div>
+    </main>
+
+    <!-- INPUT AREA (fixed at bottom) -->
+    <div id="inputArea">
+        <input
+            id="inputMsg"
+            type="text"
+            placeholder="Type your message..."
+            autocomplete="off"
+        />
+        <button id="sendBtn">Send</button>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

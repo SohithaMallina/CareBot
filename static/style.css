@@ -1,0 +1,263 @@
+/* ---------------------------------------------------------
+   RESET
+--------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+/* ---------------------------------------------------------
+   THEME VARIABLES
+   Default = DARK LAVENDER
+--------------------------------------------------------- */
+:root {
+    --bg: #120a24;
+    --chat-bg: #1a102d;
+    --text: #f7ebff;
+
+    --user-msg: #9c6bdb;
+    --bot-msg: #26163f;
+
+    --input-bg: #1f1337;
+    --input-border: #6f42c1;
+    --send-btn-bg: #6f42c1;
+    --send-btn-text: #fff;
+
+    --header-gradient: linear-gradient(to right, #3c0d77, #6c2bd9);
+}
+
+/* LIGHT LAVENDER THEME (body has .light-theme) */
+body.light-theme {
+    --bg: #f7f4ff;
+    --chat-bg: #f9f6ff;
+    --text: #2b1746;
+
+    --user-msg: #e0c8ff;
+    --bot-msg: #ffffff;
+
+    --input-bg: #ffffff;
+    --input-border: #b38bff;
+    --send-btn-bg: #8e44ff;
+    --send-btn-text: #fff;
+
+    --header-gradient: linear-gradient(to right, #b892ff, #e1c8ff);
+}
+
+/* ---------------------------------------------------------
+   BODY
+--------------------------------------------------------- */
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ---------------------------------------------------------
+   HEADER
+--------------------------------------------------------- */
+header {
+    width: 100%;
+    padding: 16px 24px;
+    background: var(--header-gradient);
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#logo {
+    font-size: 22px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Theme switch hearts */
+#themeSwitcher {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-btn {
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.theme-btn:hover {
+    transform: scale(1.15);
+    opacity: 1;
+}
+
+.theme-active {
+    opacity: 1 !important;
+    transform: scale(1.25) !important;
+}
+
+/* ---------------------------------------------------------
+   CHAT AREA
+--------------------------------------------------------- */
+#chatContainer {
+    height: calc(100vh - 160px); /* header + input */
+    overflow-y: auto;
+    padding: 24px 0;
+    background: var(--bg);
+}
+
+#messages {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px 120px; /* bottom padding so input doesn’t cover messages */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* BOT MESSAGE */
+.msg-bot {
+    background: var(--bot-msg);
+    color: var(--text);
+    padding: 14px 20px;
+    border-radius: 20px;
+    max-width: 80%;
+    margin-bottom: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    line-height: 1.5;
+}
+
+/* USER MESSAGE */
+.msg-user {
+    background: var(--user-msg);
+    color: #2b1746;
+    padding: 12px 18px;
+    border-radius: 20px;
+    max-width: 60%;
+    margin-left: auto;
+    margin-bottom: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* Typing indicator */
+.typing-indicator {
+    font-size: 14px;
+    font-style: italic;
+    opacity: 0.8;
+    margin-bottom: 6px;
+}
+
+/* ---------------------------------------------------------
+   INPUT AREA (fixed bottom)
+--------------------------------------------------------- */
+#inputArea {
+    width: 100%;
+    padding: 12px 22px;
+    display: flex;
+    gap: 12px;
+    background: var(--bg);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    border-top: 2px solid var(--input-border);
+}
+
+#inputMsg {
+    flex: 1;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 14px;
+    border: 2px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text);
+    outline: none;
+}
+
+#inputMsg::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+body.light-theme #inputMsg::placeholder {
+    color: #999;
+}
+
+#sendBtn {
+    padding: 14px 26px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    background: var(--send-btn-bg);
+    color: var(--send-btn-text);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#sendBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------------------------------------------------------
+   CRISIS & BREATHING BOXES (inside chat, hidden by default)
+--------------------------------------------------------- */
+#hotlineBox {
+    display: none;
+    background: #ffebeb;
+    color: #7a0000;
+    border-left: 6px solid red;
+    padding: 20px;
+    border-radius: 16px;
+    margin: 10px auto;
+    width: 90%;
+    max-width: 700px;
+    line-height: 1.5;
+}
+
+#hotlineBox h3 {
+    margin-bottom: 8px;
+}
+
+#hotlineBox a {
+    color: #0050b8;
+    text-decoration: underline;
+}
+
+/* Breathing box */
+#breathingBox {
+    display: none;
+    background: #eae5ff;
+    color: #4b0082;
+    padding: 20px;
+    border-radius: 16px;
+    margin: 10px auto 40px;
+    width: 70%;
+    max-width: 320px;
+    text-align: center;
+    animation: breathe 4s infinite ease-in-out;
+}
+
+@keyframes breathe {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------- */
+@media (max-width: 768px) {
+    #messages {
+        max-width: 100%;
+    }
+    .msg-bot,
+    .msg-user {
+        max-width: 90%;
+    }
+}

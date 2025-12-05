@@ -1,0 +1,4 @@
+.env
+carebot-venv/
+__pycache__/
+*.pyc
