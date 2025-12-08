@@ -26,3 +26,4 @@ def chat():
 if __name__ == "__main__":
     print("🚀 CareBot Flask server started!")
     app.run(debug=True) 
+
